@@ -9,6 +9,7 @@ import 'screens/family_profile_screen.dart';
 import 'screens/grocery_screen.dart';
 import 'screens/income_screen.dart';
 import 'screens/onboarding_screen.dart';
+import 'screens/school_fees_screen.dart';
 import 'screens/spouse_invite_screen.dart';
 import 'services/auth_service.dart';
 import 'theme/app_theme.dart';
@@ -323,6 +324,19 @@ class _ProfilePlaceholderScreen extends StatelessWidget {
                             Navigator.of(context).push(
                               MaterialPageRoute(
                                 builder: (_) => GroceryScreen(token: token!),
+                              ),
+                            );
+                          },
+                        ),
+                        const SizedBox(height: 12),
+                        SecondaryButton(
+                          label: 'School Fee Tracker',
+                          icon: Icons.school_outlined,
+                          isExpanded: true,
+                          onPressed: () {
+                            Navigator.of(context).push(
+                              MaterialPageRoute(
+                                builder: (_) => SchoolFeesScreen(token: token!),
                               ),
                             );
                           },

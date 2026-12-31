@@ -7,6 +7,7 @@ const incomeRoutes = require('./incomeRoutes');
 const categoryRoutes = require('./categoryRoutes');
 const billRoutes = require('./billRoutes');
 const groceryRoutes = require('./groceryRoutes');
+const schoolFeeRoutes = require('./schoolFeeRoutes');
 
 const router = express.Router();
 
@@ -18,5 +19,6 @@ router.use('/income', incomeRoutes);
 router.use('/categories', categoryRoutes);
 router.use('/bills', billRoutes);
 router.use('/groceries', groceryRoutes);
+router.use('/school-fees', schoolFeeRoutes);
 
 module.exports = router;
