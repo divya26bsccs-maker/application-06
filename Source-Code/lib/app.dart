@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'screens/auth_screen.dart';
+import 'screens/bills_screen.dart';
 import 'screens/categories_screen.dart';
 import 'screens/dashboard_screen.dart';
 import 'screens/family_profile_screen.dart';
@@ -295,6 +296,19 @@ class _ProfilePlaceholderScreen extends StatelessWidget {
                             Navigator.of(context).push(
                               MaterialPageRoute(
                                 builder: (_) => SpouseInviteScreen(token: token!),
+                              ),
+                            );
+                          },
+                        ),
+                        const SizedBox(height: 12),
+                        SecondaryButton(
+                          label: 'Manage Fixed Bills',
+                          icon: Icons.event_repeat_outlined,
+                          isExpanded: true,
+                          onPressed: () {
+                            Navigator.of(context).push(
+                              MaterialPageRoute(
+                                builder: (_) => BillsScreen(token: token!),
                               ),
                             );
                           },
