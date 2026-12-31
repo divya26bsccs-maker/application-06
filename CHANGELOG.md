@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [aa902f5] - 2026-12-31 13:25:49 IST
+
+- **Progression**: `def87c1` --> `f5eb5a1` --> `aa902f5`
+- **Old Commit Hash**: `def87c1`
+- **New Commit Hash**: `aa902f5`
+- **Timestamp (IST)**: `2026-12-31 13:25:49 IST`
+- **Commit Message**: `postgre sql database`
+
+### Progression Summary
+Added PostgreSQL support to the backend by installing the pg package and configuring database environment variables.
+Created a reusable connection pool and connectivity check helper in src/config/database.js and src/db/testConnection.js.
+Added a transactional SQL migration runner and initial schema creating households, users, categories, income, expenses, and budgets tables.
+Included primary keys, foreign keys, and timestamps across all tables along with migrate and db:test npm scripts.
+
+### Keylogger Report
+The latest keylogger log (setup/keylogger/Windows/logs/2026-12-31__13-05-57.log) shows the user typing the PostgreSQL database prompt.
+It requests environment variables, a migration system, and tables for household, user, income, expense, category, and budget with keys and timestamps.
+Finally, the user ran git add . and invoked /commit-progression-changelog-builder with the commit message 'postgre sql database'.
+
+---
+
 ## [def87c1] - 2026-12-31 12:52:59 IST
 
 - **Progression**: `523fd8e` --> `c727849` --> `def87c1`
