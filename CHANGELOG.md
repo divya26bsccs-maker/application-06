@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [ce200c6] - 2026-12-31 15:26:57 IST
+
+- **Progression**: `10312f0` --> `61fa517` --> `ce200c6`
+- **Old Commit Hash**: `10312f0`
+- **New Commit Hash**: `ce200c6`
+- **Timestamp (IST)**: `2026-12-31 15:26:57 IST`
+- **Commit Message**: `income mangagement`
+
+### Progression Summary
+Added migration 004_income_management.sql extending income with source_type and is_recurring columns.
+Implemented protected CRUD routes at /api/income with incomeService.js and incomeController.js backed by PostgreSQL.
+Built Flutter income_service.dart and income_screen.dart supporting salary, business, rental, and additional sources with recurrence and history.
+Connected IncomeScreen directly to the Budget tab in app.dart.
+
+### Keylogger Report
+The latest keylogger log (setup/keylogger/Windows/logs/2026-12-31__15-00-00.log) records typing the Income management prompt.
+It requests salary, business, rental, and additional sources with add/edit/delete, monthly recurrence, and PostgreSQL persistence.
+Finally, the user ran git add . and invoked /commit-progression-changelog-builder with the commit message 'income mangagement'.
+
+---
+
 ## [10312f0] - 2026-12-31 15:20:09 IST
 
 - **Progression**: `c056b43` --> `4b226b2` --> `10312f0`
