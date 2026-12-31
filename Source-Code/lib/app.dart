@@ -5,6 +5,7 @@ import 'screens/auth_screen.dart';
 import 'screens/dashboard_screen.dart';
 import 'screens/family_profile_screen.dart';
 import 'screens/onboarding_screen.dart';
+import 'screens/spouse_invite_screen.dart';
 import 'services/auth_service.dart';
 import 'theme/app_theme.dart';
 import 'widgets/app_buttons.dart';
@@ -275,6 +276,19 @@ class _ProfilePlaceholderScreen extends StatelessWidget {
                             Navigator.of(context).push(
                               MaterialPageRoute(
                                 builder: (_) => FamilyProfileScreen(token: token!),
+                              ),
+                            );
+                          },
+                        ),
+                        const SizedBox(height: 12),
+                        SecondaryButton(
+                          label: 'Invite / Join Spouse',
+                          icon: Icons.group_add_outlined,
+                          isExpanded: true,
+                          onPressed: () {
+                            Navigator.of(context).push(
+                              MaterialPageRoute(
+                                builder: (_) => SpouseInviteScreen(token: token!),
                               ),
                             );
                           },
