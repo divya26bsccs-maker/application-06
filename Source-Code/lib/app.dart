@@ -3,6 +3,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'screens/auth_screen.dart';
 import 'screens/dashboard_screen.dart';
+import 'screens/family_profile_screen.dart';
 import 'screens/onboarding_screen.dart';
 import 'services/auth_service.dart';
 import 'theme/app_theme.dart';
@@ -141,6 +142,7 @@ class _BudgetHeavenAppState extends State<BudgetHeavenApp> {
         selectedIcon: Icons.person,
         page: _ProfilePlaceholderScreen(
           user: _session?.user,
+          token: _session?.token,
           onToggleTheme: _toggleTheme,
           onReplayOnboarding: _replayOnboarding,
           onLogout: _logout,
@@ -221,12 +223,14 @@ class _TabPlaceholderScreen extends StatelessWidget {
 class _ProfilePlaceholderScreen extends StatelessWidget {
   const _ProfilePlaceholderScreen({
     this.user,
+    this.token,
     required this.onToggleTheme,
     required this.onReplayOnboarding,
     required this.onLogout,
   });
 
   final AuthUser? user;
+  final String? token;
   final VoidCallback onToggleTheme;
   final VoidCallback onReplayOnboarding;
   final VoidCallback onLogout;
@@ -262,6 +266,21 @@ class _ProfilePlaceholderScreen extends StatelessWidget {
                     children: [
                       Text('Preferences', style: theme.textTheme.titleMedium),
                       const SizedBox(height: 16),
+                      if (token != null) ...[
+                        PrimaryButton(
+                          label: 'Manage Family Profile',
+                          icon: Icons.family_restroom_outlined,
+                          isExpanded: true,
+                          onPressed: () {
+                            Navigator.of(context).push(
+                              MaterialPageRoute(
+                                builder: (_) => FamilyProfileScreen(token: token!),
+                              ),
+                            );
+                          },
+                        ),
+                        const SizedBox(height: 12),
+                      ],
                       PrimaryButton(
                         label: 'Toggle Light / Dark Theme',
                         icon: Icons.brightness_6_outlined,
