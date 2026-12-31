@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [c84f901] - 2026-12-31 14:49:50 IST
+
+- **Progression**: `8068a40` --> `68f3fb0` --> `c84f901`
+- **Old Commit Hash**: `8068a40`
+- **New Commit Hash**: `c84f901`
+- **Timestamp (IST)**: `2026-12-31 14:49:50 IST`
+- **Commit Message**: `navigation and onboarding`
+
+### Progression Summary
+Added a four-step onboarding flow in onboarding_screen.dart covering Monthly Budget, Household Expenses, Smart Savings, and Festival Planning.
+Included animated page indicators, Skip, Next, and Get Started controls, persisted locally via SharedPreferences.
+Updated app.dart with functional 5-tab navigation for Home, Budget, Expenses, Goals, and Profile inside ResponsiveShell.
+Updated widget_test.dart to verify both the onboarding flow and all five navigation destinations.
+
+### Keylogger Report
+The latest keylogger log (setup/keylogger/Windows/logs/2026-12-31__14-34-25.log) records typing the navigation and onboarding prompt.
+It requests an onboarding flow for monthly budget, household expenses, savings, and festival planning plus 5-tab bottom navigation.
+Finally, the user ran git add . and invoked /commit-progression-changelog-builder with the commit message 'navigation and onboarding'.
+
+---
+
 ## [8068a40] - 2026-12-31 14:42:57 IST
 
 - **Progression**: `aa902f5` --> `54bf994` --> `8068a40`
