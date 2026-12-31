@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [c056b43] - 2026-12-31 15:04:15 IST
+
+- **Progression**: `b408db0` --> `d0f4863` --> `c056b43`
+- **Old Commit Hash**: `b408db0`
+- **New Commit Hash**: `c056b43`
+- **Timestamp (IST)**: `2026-12-31 15:04:15 IST`
+- **Commit Message**: `family profile mangement`
+
+### Progression Summary
+Added migration 002_household_profile.sql extending households with members_count, monthly_income, and JSONB preferences.
+Implemented protected GET and PUT /api/household routes with householdService.js and householdController.js backed by PostgreSQL.
+Created Flutter household_service.dart and family_profile_screen.dart to view and edit family name, members, income, currency, and reminder preferences.
+Connected the Manage Family Profile button into the Profile tab inside app.dart.
+
+### Keylogger Report
+The latest keylogger log (setup/keylogger/Windows/logs/2026-12-31__15-00-00.log) records typing the Family profile management prompt.
+It asks for a household profile with family name, members, monthly income, preferences saved via PostgreSQL, and a management screen.
+Finally, the user ran git add . and invoked /commit-progression-changelog-builder with the commit message 'family profile mangement'.
+
+---
+
 ## [b408db0] - 2026-12-31 14:57:51 IST
 
 - **Progression**: `c84f901` --> `26e49e3` --> `b408db0`
