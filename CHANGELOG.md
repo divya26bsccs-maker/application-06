@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [9e1bd24] - 2026-12-31 15:32:49 IST
+
+- **Progression**: `ce200c6` --> `958e01d` --> `9e1bd24`
+- **Old Commit Hash**: `ce200c6`
+- **New Commit Hash**: `9e1bd24`
+- **Timestamp (IST)**: `2026-12-31 15:32:49 IST`
+- **Commit Message**: `expense categories`
+
+### Progression Summary
+Added migration 005_expense_categories.sql extending categories with budget_limit and JSONB metadata columns.
+Implemented protected /api/categories routes with categoryService.js and categoryController.js auto-seeding 8 default expense categories.
+Built Flutter category_service.dart and categories_screen.dart with icons, monthly limits, and add/delete support.
+Connected CategoriesScreen directly to the Expenses tab in app.dart.
+
+### Keylogger Report
+The latest keylogger log (setup/keylogger/Windows/logs/2026-12-31__15-00-00.log) records typing the Expense categories prompt.
+It requests customizable categories for groceries, electricity, water, rent, transport, medical, education, and entertainment with icons and limits.
+Finally, the user ran git add . and invoked /commit-progression-changelog-builder with the commit message 'expense categories'.
+
+---
+
 ## [ce200c6] - 2026-12-31 15:26:57 IST
 
 - **Progression**: `10312f0` --> `61fa517` --> `ce200c6`
