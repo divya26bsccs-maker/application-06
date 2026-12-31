@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'screens/dashboard_screen.dart';
 import 'theme/app_theme.dart';
+import 'widgets/responsive_shell.dart';
 
 class BudgetHeavenApp extends StatefulWidget {
   const BudgetHeavenApp({super.key});
@@ -11,27 +12,53 @@ class BudgetHeavenApp extends StatefulWidget {
 }
 
 class _BudgetHeavenAppState extends State<BudgetHeavenApp> {
-  final ThemeMode _themeMode = ThemeMode.system;
+  ThemeMode _themeMode = ThemeMode.system;
   int _selectedIndex = 0;
+
+  void _toggleTheme() {
+    setState(() {
+      _themeMode = _themeMode == ThemeMode.dark ? ThemeMode.light : ThemeMode.dark;
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
-    final destinations = <Widget>[
-      const DashboardScreen(),
-      const _PlaceholderScreen(
-        title: 'Expenses',
+    final items = <NavItem>[
+      NavItem(
+        label: 'Home',
+        icon: Icons.home_outlined,
+        selectedIcon: Icons.home,
+        page: DashboardScreen(onToggleTheme: _toggleTheme),
+      ),
+      const NavItem(
+        label: 'Expenses',
         icon: Icons.receipt_long_outlined,
-        subtitle: 'Track and categorize your daily spending.',
+        selectedIcon: Icons.receipt_long,
+        page: _PlaceholderScreen(
+          title: 'Expenses',
+          icon: Icons.receipt_long_outlined,
+          subtitle: 'Track and categorize your daily spending.',
+        ),
       ),
-      const _PlaceholderScreen(
-        title: 'Budgets',
+      const NavItem(
+        label: 'Budgets',
         icon: Icons.pie_chart_outline,
-        subtitle: 'Set monthly limits and monitor progress.',
+        selectedIcon: Icons.pie_chart,
+        page: _PlaceholderScreen(
+          title: 'Budgets',
+          icon: Icons.pie_chart_outline,
+          subtitle: 'Set monthly limits and monitor progress.',
+        ),
       ),
-      const _PlaceholderScreen(
-        title: 'Insights',
+      const NavItem(
+        label: 'Insights',
         icon: Icons.insights_outlined,
-        subtitle: 'Review savings trends and financial summaries.',
+        selectedIcon: Icons.insights,
+        page: _PlaceholderScreen(
+          title: 'Insights',
+          icon: Icons.insights_outlined,
+          subtitle: 'Review savings trends and financial summaries.',
+        ),
       ),
     ];
 
@@ -41,34 +68,10 @@ class _BudgetHeavenAppState extends State<BudgetHeavenApp> {
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
       themeMode: _themeMode,
-      home: Scaffold(
-        body: IndexedStack(index: _selectedIndex, children: destinations),
-        bottomNavigationBar: NavigationBar(
-          selectedIndex: _selectedIndex,
-          onDestinationSelected: (index) => setState(() => _selectedIndex = index),
-          destinations: const [
-            NavigationDestination(
-              icon: Icon(Icons.home_outlined),
-              selectedIcon: Icon(Icons.home),
-              label: 'Home',
-            ),
-            NavigationDestination(
-              icon: Icon(Icons.receipt_long_outlined),
-              selectedIcon: Icon(Icons.receipt_long),
-              label: 'Expenses',
-            ),
-            NavigationDestination(
-              icon: Icon(Icons.pie_chart_outline),
-              selectedIcon: Icon(Icons.pie_chart),
-              label: 'Budgets',
-            ),
-            NavigationDestination(
-              icon: Icon(Icons.insights_outlined),
-              selectedIcon: Icon(Icons.insights),
-              label: 'Insights',
-            ),
-          ],
-        ),
+      home: ResponsiveShell(
+        items: items,
+        selectedIndex: _selectedIndex,
+        onSelected: (index) => setState(() => _selectedIndex = index),
       ),
     );
   }
