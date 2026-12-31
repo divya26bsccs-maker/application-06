@@ -4,6 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'screens/auth_screen.dart';
 import 'screens/dashboard_screen.dart';
 import 'screens/family_profile_screen.dart';
+import 'screens/income_screen.dart';
 import 'screens/onboarding_screen.dart';
 import 'screens/spouse_invite_screen.dart';
 import 'services/auth_service.dart';
@@ -107,15 +108,17 @@ class _BudgetHeavenAppState extends State<BudgetHeavenApp> {
         selectedIcon: Icons.home,
         page: DashboardScreen(onToggleTheme: _toggleTheme),
       ),
-      const NavItem(
+      NavItem(
         label: 'Budget',
         icon: Icons.pie_chart_outline,
         selectedIcon: Icons.pie_chart,
-        page: _TabPlaceholderScreen(
-          title: 'Budget',
-          icon: Icons.pie_chart_outline,
-          subtitle: 'Plan monthly limits and allocate household funds.',
-        ),
+        page: _session != null
+            ? IncomeScreen(token: _session!.token)
+            : const _TabPlaceholderScreen(
+                title: 'Budget',
+                icon: Icons.pie_chart_outline,
+                subtitle: 'Plan monthly limits and allocate household funds.',
+              ),
       ),
       const NavItem(
         label: 'Expenses',
