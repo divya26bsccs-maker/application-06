@@ -1,17 +1,24 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'screens/auth_screen.dart';
 import 'screens/dashboard_screen.dart';
 import 'screens/onboarding_screen.dart';
+import 'services/auth_service.dart';
 import 'theme/app_theme.dart';
 import 'widgets/app_buttons.dart';
 import 'widgets/budget_card.dart';
 import 'widgets/responsive_shell.dart';
 
 class BudgetHeavenApp extends StatefulWidget {
-  const BudgetHeavenApp({super.key, this.initialOnboardingComplete});
+  const BudgetHeavenApp({
+    super.key,
+    this.initialOnboardingComplete,
+    this.initialAuthenticated,
+  });
 
   final bool? initialOnboardingComplete;
+  final bool? initialAuthenticated;
 
   @override
   State<BudgetHeavenApp> createState() => _BudgetHeavenAppState();
@@ -19,10 +26,12 @@ class BudgetHeavenApp extends StatefulWidget {
 
 class _BudgetHeavenAppState extends State<BudgetHeavenApp> {
   static const _onboardingKey = 'onboarding_complete';
+  final AuthService _authService = AuthService();
 
   ThemeMode _themeMode = ThemeMode.system;
   int _selectedIndex = 0;
   bool _showOnboarding = true;
+  AuthSession? _session;
 
   @override
   void initState() {
@@ -31,6 +40,15 @@ class _BudgetHeavenAppState extends State<BudgetHeavenApp> {
       _showOnboarding = !widget.initialOnboardingComplete!;
     } else {
       _loadOnboardingState();
+    }
+
+    if (widget.initialAuthenticated == true) {
+      _session = const AuthSession(
+        token: 'preview-token',
+        user: AuthUser(id: 0, name: 'Budget Heaven User', email: 'user@example.com'),
+      );
+    } else if (widget.initialAuthenticated == null) {
+      _loadSession();
     }
   }
 
@@ -42,6 +60,13 @@ class _BudgetHeavenAppState extends State<BudgetHeavenApp> {
     }
   }
 
+  Future<void> _loadSession() async {
+    final session = await _authService.loadSession();
+    if (mounted && session != null) {
+      setState(() => _session = session);
+    }
+  }
+
   Future<void> _completeOnboarding() async {
     setState(() => _showOnboarding = false);
     final prefs = await SharedPreferences.getInstance();
@@ -50,6 +75,19 @@ class _BudgetHeavenAppState extends State<BudgetHeavenApp> {
 
   void _replayOnboarding() {
     setState(() => _showOnboarding = true);
+  }
+
+  void _onAuthenticated(AuthSession session) {
+    setState(() => _session = session);
+  }
+
+  Future<void> _logout() async {
+    final token = _session?.token;
+    setState(() {
+      _session = null;
+      _selectedIndex = 0;
+    });
+    await _authService.logout(token: token);
   }
 
   void _toggleTheme() {
@@ -102,11 +140,29 @@ class _BudgetHeavenAppState extends State<BudgetHeavenApp> {
         icon: Icons.person_outline,
         selectedIcon: Icons.person,
         page: _ProfilePlaceholderScreen(
+          user: _session?.user,
           onToggleTheme: _toggleTheme,
           onReplayOnboarding: _replayOnboarding,
+          onLogout: _logout,
         ),
       ),
     ];
+
+    Widget home;
+    if (_showOnboarding) {
+      home = OnboardingScreen(onComplete: _completeOnboarding);
+    } else if (_session == null) {
+      home = AuthScreen(
+        authService: _authService,
+        onAuthenticated: _onAuthenticated,
+      );
+    } else {
+      home = ResponsiveShell(
+        items: items,
+        selectedIndex: _selectedIndex,
+        onSelected: (index) => setState(() => _selectedIndex = index),
+      );
+    }
 
     return MaterialApp(
       title: 'Budget Heaven',
@@ -114,13 +170,7 @@ class _BudgetHeavenAppState extends State<BudgetHeavenApp> {
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
       themeMode: _themeMode,
-      home: _showOnboarding
-          ? OnboardingScreen(onComplete: _completeOnboarding)
-          : ResponsiveShell(
-              items: items,
-              selectedIndex: _selectedIndex,
-              onSelected: (index) => setState(() => _selectedIndex = index),
-            ),
+      home: home,
     );
   }
 }
@@ -170,12 +220,16 @@ class _TabPlaceholderScreen extends StatelessWidget {
 
 class _ProfilePlaceholderScreen extends StatelessWidget {
   const _ProfilePlaceholderScreen({
+    this.user,
     required this.onToggleTheme,
     required this.onReplayOnboarding,
+    required this.onLogout,
   });
 
+  final AuthUser? user;
   final VoidCallback onToggleTheme;
   final VoidCallback onReplayOnboarding;
+  final VoidCallback onLogout;
 
   @override
   Widget build(BuildContext context) {
@@ -189,6 +243,19 @@ class _ProfilePlaceholderScreen extends StatelessWidget {
             child: ListView(
               padding: const EdgeInsets.all(20),
               children: [
+                if (user != null) ...[
+                  BudgetCard(
+                    child: ListTile(
+                      contentPadding: EdgeInsets.zero,
+                      leading: CircleAvatar(
+                        child: Text(user!.name.isNotEmpty ? user!.name[0].toUpperCase() : '?'),
+                      ),
+                      title: Text(user!.name),
+                      subtitle: Text(user!.email),
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                ],
                 BudgetCard(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -207,6 +274,13 @@ class _ProfilePlaceholderScreen extends StatelessWidget {
                         icon: Icons.replay,
                         isExpanded: true,
                         onPressed: onReplayOnboarding,
+                      ),
+                      const SizedBox(height: 12),
+                      SecondaryButton(
+                        label: 'Log Out',
+                        icon: Icons.logout,
+                        isExpanded: true,
+                        onPressed: onLogout,
                       ),
                     ],
                   ),

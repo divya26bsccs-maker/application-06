@@ -14,6 +14,10 @@ const env = {
     password: process.env.DB_PASSWORD || 'postgres',
     ssl: process.env.DB_SSL === 'true',
   },
+  jwt: {
+    secret: process.env.JWT_SECRET || 'dev_budget_heaven_secret_change_in_production',
+    expiresIn: process.env.JWT_EXPIRES_IN || '7d',
+  },
 };
 
 module.exports = env;
