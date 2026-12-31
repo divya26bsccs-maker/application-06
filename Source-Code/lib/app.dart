@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'screens/auth_screen.dart';
+import 'screens/categories_screen.dart';
 import 'screens/dashboard_screen.dart';
 import 'screens/family_profile_screen.dart';
 import 'screens/income_screen.dart';
@@ -120,15 +121,17 @@ class _BudgetHeavenAppState extends State<BudgetHeavenApp> {
                 subtitle: 'Plan monthly limits and allocate household funds.',
               ),
       ),
-      const NavItem(
+      NavItem(
         label: 'Expenses',
         icon: Icons.receipt_long_outlined,
         selectedIcon: Icons.receipt_long,
-        page: _TabPlaceholderScreen(
-          title: 'Expenses',
-          icon: Icons.receipt_long_outlined,
-          subtitle: 'Track and categorize daily household spending.',
-        ),
+        page: _session != null
+            ? CategoriesScreen(token: _session!.token)
+            : const _TabPlaceholderScreen(
+                title: 'Expenses',
+                icon: Icons.receipt_long_outlined,
+                subtitle: 'Track and categorize daily household spending.',
+              ),
       ),
       const NavItem(
         label: 'Goals',
