@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [10312f0] - 2026-12-31 15:20:09 IST
+
+- **Progression**: `c056b43` --> `4b226b2` --> `10312f0`
+- **Old Commit Hash**: `c056b43`
+- **New Commit Hash**: `10312f0`
+- **Timestamp (IST)**: `2026-12-31 15:20:09 IST`
+- **Commit Message**: `spouse invitation`
+
+### Progression Summary
+Added migration 003_invitations.sql to create the invitations table with unique tokens, status, and expiration timestamps.
+Implemented protected /api/invitations routes with invitationService.js and invitationController.js using 48-hour secure tokens.
+Built Flutter invitation_service.dart and spouse_invite_screen.dart to generate invitation tokens or accept one to join a shared household.
+Linked the Invite / Join Spouse button into the Profile tab inside app.dart.
+
+### Keylogger Report
+The latest keylogger log (setup/keylogger/Windows/logs/2026-12-31__15-00-00.log) records typing the spouse invitation prompt.
+It requests secure, expiring invitation tokens allowing a second household member to join and access the shared family budget.
+Finally, the user ran git add . and invoked /commit-progression-changelog-builder with the commit message 'spouse invitation'.
+
+---
+
 ## [c056b43] - 2026-12-31 15:04:15 IST
 
 - **Progression**: `b408db0` --> `d0f4863` --> `c056b43`
