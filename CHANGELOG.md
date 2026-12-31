@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [b408db0] - 2026-12-31 14:57:51 IST
+
+- **Progression**: `c84f901` --> `26e49e3` --> `b408db0`
+- **Old Commit Hash**: `c84f901`
+- **New Commit Hash**: `b408db0`
+- **Timestamp (IST)**: `2026-12-31 14:57:51 IST`
+- **Commit Message**: `User authentication`
+
+### Progression Summary
+Added secure backend authentication with bcryptjs password hashing, JWT tokens, input validation, and protected routes (/api/auth/logout and /api/auth/me).
+Created authMiddleware.js, authService.js, authController.js, and authRoutes.js mounted under /api/auth in the Express backend.
+Built Flutter auth_service.dart and auth_screen.dart to connect registration, login, and logout to the API with SharedPreferences session persistence.
+Updated app.dart and widget_test.dart to integrate the Onboarding -> Auth -> Main Shell flow and profile logout button.
+
+### Keylogger Report
+The latest keylogger log (setup/keylogger/Windows/logs/2026-12-31__14-34-25.log) records typing the User authentication prompt.
+It requests registration, login, logout, password hashing, input validation, protected API routes, persistent login sessions, and Flutter API integration.
+Finally, the user ran git add . and invoked /commit-progression-changelog-builder with the commit message 'User authentication'.
+
+---
+
 ## [c84f901] - 2026-12-31 14:49:50 IST
 
 - **Progression**: `8068a40` --> `68f3fb0` --> `c84f901`
