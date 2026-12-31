@@ -6,6 +6,7 @@ import 'screens/bills_screen.dart';
 import 'screens/categories_screen.dart';
 import 'screens/dashboard_screen.dart';
 import 'screens/family_profile_screen.dart';
+import 'screens/grocery_screen.dart';
 import 'screens/income_screen.dart';
 import 'screens/onboarding_screen.dart';
 import 'screens/spouse_invite_screen.dart';
@@ -309,6 +310,19 @@ class _ProfilePlaceholderScreen extends StatelessWidget {
                             Navigator.of(context).push(
                               MaterialPageRoute(
                                 builder: (_) => BillsScreen(token: token!),
+                              ),
+                            );
+                          },
+                        ),
+                        const SizedBox(height: 12),
+                        SecondaryButton(
+                          label: 'Grocery Tracker',
+                          icon: Icons.shopping_cart_outlined,
+                          isExpanded: true,
+                          onPressed: () {
+                            Navigator.of(context).push(
+                              MaterialPageRoute(
+                                builder: (_) => GroceryScreen(token: token!),
                               ),
                             );
                           },
